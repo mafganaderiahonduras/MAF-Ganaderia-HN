@@ -839,7 +839,8 @@ window.__DASHBOARD_DATA__ = {"outcome": "Outcome 1: El sector ganadero de Hondur
   // Finalizada -> fecha real en que se cerró (o "pendiente de fecha" si el tracker no trae
   // ese dato para esa tarea). En demora (todavia sin cerrar, pero ya paso su fecha programada)
   // -> la fecha en la que estaba prevista finalizar, para que se vea que tan atrasada esta.
-  // Las demas ("en proceso", en tiempo) no muestran fecha.
+  // En proceso y en tiempo -> fecha programada de finalización ("Vence"), o
+  // "Sin fecha programada" si el tracker no la trae.
   function taskDateHtml(t, cls){
     if (t.estado === 'Finalizado'){
       if (t.fecha_fin_real){
@@ -850,7 +851,10 @@ window.__DASHBOARD_DATA__ = {"outcome": "Outcome 1: El sector ganadero de Hondur
     if (t.puntualidad === 'Demorado' && t.fecha_prevista){
       return '<span class="' + cls + ' ' + cls + '-late">Prevista: ' + esc(t.fecha_prevista) + '</span>';
     }
-    return '';
+    if (t.fecha_prevista){
+      return '<span class="' + cls + '">Vence: ' + esc(t.fecha_prevista) + '</span>';
+    }
+    return '<span class="' + cls + ' ' + cls + '-pending">Sin fecha programada</span>';
   }
 
   // showResp: include the Responsable column (used in the Output tab, where an
